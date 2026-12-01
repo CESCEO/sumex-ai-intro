@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PACS 연결 방법 | 수멕스</title>
+<style>
+:root{--ink:#14181f;--ink2:#4a525e;--line:#dfe2e6;--paper:#f6f4ef;--card:#fff;--accent:#0b6b4f;--warn:#9a5b00}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.7 "Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header{background:var(--ink);color:#fff;padding:28px 20px}
+header p{margin:6px 0 0;color:#c9ced6;font-size:14px}
+h1{margin:0;font-size:26px;letter-spacing:-.02em}
+main{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:16px 0}
+h2{margin:0 0 10px;font-size:20px}
+h2 .n{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;align-items:center;justify-content:center;margin-right:8px}
+h3{margin:18px 0 6px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:14.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{color:var(--ink2);font-weight:600;white-space:nowrap}
+code{background:#eef0f2;padding:1px 6px;border-radius:4px;font-size:14px}
+.note{background:#fff7e6;border-left:4px solid var(--warn);padding:10px 12px;margin:12px 0;font-size:14.5px}
+.ok{background:#eaf6f1;border-left:4px solid var(--accent);padding:10px 12px;margin:12px 0;font-size:14.5px}
+ol,ul{padding-left:22px;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.copy{border:1px solid var(--line);background:#fff;border-radius:6px;padding:2px 10px;font-size:13px;margin-left:6px}
+.gate{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.gate input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:8px;width:160px}
+.gate button{padding:10px 18px;border:0;border-radius:8px;background:var(--accent);color:#fff}
+.err{color:#b3261e;font-size:14px;margin-top:6px;min-height:20px}
+textarea{width:100%;min-height:150px;font:inherit;font-size:14.5px;padding:10px;border:1px solid var(--line);border-radius:8px}
+footer{color:var(--ink2);font-size:13px;text-align:center;padding:10px 16px 40px}
+</style>
+</head>
+<body>
+<header>
+<h1>PACS 연결 방법</h1>
+<p>영상 캡처 장비(메디칼브로스 프로그램)를 병원 PACS에 연결하는 순서 · 수멕스 내부용</p>
+</header>
+<main>
+
+<section>
+<h2>한눈에 보기 (3단계)</h2>
+<ol>
+<li><b>저장장치(캡처 장비 PC)에 IP를 입력</b>한다.</li>
+<li><b>PACS와 워크리스트 정보를 입력</b>한다.</li>
+<li><b>PACS 업체에 장비 IP와 AET를 등록</b>한다. 전화로 등록해야 한다.</li>
+</ol>
+<div class="note">「팍스」는 팩스가 아니라 <b>PACS</b>(병원 영상저장전송시스템)입니다. 세 단계 중 3번을 빼먹으면 연결이 거부됩니다.</div>
+</section>
+
+<section>
+<h2>시작 전 준비물</h2>
+<table>
+<tr><th>병원 정보팀에서</th><td>사용 가능한 <b>고정 IP</b>, 서브넷 마스크, 기본 게이트웨이, 기본·보조 DNS (옆 PC의 네트워크 설정과 같은 값)</td></tr>
+<tr><th>PACS 업체에서</th><td>영상전송 IP·포트·AE Title, 워크리스트 IP·포트·AE Title, 엔지니어 연락처</td></tr>
+<tr><th>장비 쪽에서</th><td>장비의 Local AE Title(설정 → PACS/DICOM → Local → AET, 기본 <code>MBROS</code>)</td></tr>
+</table>
+<div class="ok">옆에 있는 병원 PC의 네트워크 설정을 열어 보면 마스크·게이트웨이·DNS가 그대로 나와 있습니다. <b>IP 끝자리만 다르게</b> 넣으면 됩니다.</div>
+</section>
+
+<section>
+<h2><span class="n">1</span>장비에 IP 입력</h2>
+<ol>
+<li>프로그램 상단 <b>설정</b>(톱니바퀴) → 창 왼쪽 아래 <b>IP 설정</b> 버튼을 누른다.</li>
+<li>자동(DHCP)이 아니라 <b>수동(다음 IP 주소 사용)</b>으로 선택한다. 자동으로 두면 다른 장비와 주소가 충돌한 적이 있다.</li>
+<li>다섯 칸을 입력한다: IP 주소, 서브넷 마스크, 기본 게이트웨이, 기본 DNS, 보조 DNS.</li>
+<li>저장하고, 필요하면 프로그램이나 PC를 다시 시작한다.</li>
+</ol>
+<div class="note">정보팀이 알려준 <b>비어 있는 번호 범위</b> 안에서 하나를 고르고, 그 번호를 쓰겠다고 정보팀에 알립니다. 이미 쓰는 번호면 둘 다 끊깁니다. 충돌하면 범위 안의 다음 번호로 바꿉니다.</div>
+</section>
+
+<section>
+<h2><span class="n">2</span>PACS·워크리스트 정보 입력</h2>
+<p>설정 → <b>PACS/DICOM</b> 화면입니다. <b>AE Title은 대소문자까지 그대로</b> 입력합니다.</p>
+<table>
+<tr><th>Remote Store</th><td>영상 전송 목적지. AET, IP Address, Port 입력</td></tr>
+<tr><th>Remote WorkList</th><td>환자 목록을 가져오는 서버. AET, IP Address, Port 입력</td></tr>
+<tr><th>Encoding</th><td>기본 <code>EUCKR</code>. 한글 환자명이 깨지면 UTF-8로 바꾼다</td></tr>
+<tr><th>Local · AET</th><td>이 장비의 이름. 기본 <code>MBROS</code>. 3단계에서 PACS 업체에 등록한다</td></tr>
+<tr><th>Transfer Mode</th><td><code>Ask</code>는 검사 종료 때 전송 여부를 묻는다. 자동 전송은 Auto</td></tr>
+<tr><th>Transfer Syntax</th><td>기본 JPEGLossyProcess1. 병원이 다른 형식을 요구하면 변경</td></tr>
+<tr><th>Enable Modality / Station</th><td>병원이 요구하지 않으면 체크 해제 그대로</td></tr>
+</table>
+<h3>같이 바꿀 것: General의 Ping IP</h3>
+<p>설정 → <b>General</b>의 <b>Ping IP Address</b>를 PACS 서버 주소로 바꾼다. 화면 왼쪽 아래 <b>Network · Ping · PACS</b> 표시로 연결 상태를 볼 수 있다.</p>
+<h3>환자 정보 필수 항목</h3>
+<p>설정 → <b>Attribute</b>에서 Patient ID와 Patient Name이 필수다. 워크리스트를 쓰지 않으면 직접 입력해야 전송된다.</p>
+</section>
+
+<section>
+<h2><span class="n">3</span>PACS 업체에 등록 (전화)</h2>
+<p>PACS 엔지니어에게 <b>전화로</b> 아래 두 가지를 알리고 등록을 요청한다. 등록이 안 되면 영상 전송과 워크리스트가 모두 거부된다.</p>
+<ul>
+<li>장비의 <b>Local AET</b> (예: MBROS)</li>
+<li>장비의 <b>IP 주소</b> (1단계에서 실제로 넣은 번호)</li>
+</ul>
+<h3>전화·메시지 문구 예시</h3>
+<textarea id="msg" readonly>안녕하세요. 수멕스 최은성입니다.
+수술실 영상 캡처 장비를 PACS에 연결하려고 합니다.
+장비 정보 전달드립니다.
+- 장비 AE Title: (예: MBROS)
+- 장비 IP: (실제로 넣은 번호)
+위 두 가지를 PACS에 등록 부탁드립니다. 등록되면 영상 전송과 워크리스트 연결을 테스트하겠습니다. 감사합니다.</textarea>
+<button class="copy" data-copy-id="msg">문구 복사</button>
+</section>
+
+<section>
+<h2>연결 확인</h2>
+<ol>
+<li>설정을 저장하고 화면 왼쪽 아래 <b>Network · Ping · PACS</b> 표시가 정상으로 바뀌는지 본다.</li>
+<li>검사 정보 입력 화면의 <b>검사 정보 검색(Worklist)</b>에서 환자 목록이 불러와지는지 본다.</li>
+<li>테스트 환자 한 명으로 사진 한 장을 찍어 전송하고, 병원 PACS 화면에 올라왔는지 엔지니어에게 확인받는다.</li>
+</ol>
+</section>
+
+<section>
+<h2>안 될 때 점검표</h2>
+<table>
+<tr><th>증상</th><th>확인할 것</th></tr>
+<tr><td>Network·Ping이 안 됨</td><td>장비 IP가 병원 대역인지, 게이트웨이·마스크 값, IP 충돌(다른 번호로 변경)</td></tr>
+<tr><td>Ping은 되는데 PACS가 안 됨</td><td>3단계 등록 여부, AET 오타·대소문자, 영상 포트와 워크리스트 포트를 서로 바꿔 입력했는지</td></tr>
+<tr><td>워크리스트가 비어 있음</td><td>Remote WorkList 값, 환자 검사 예약 날짜(검사예정일), 병원 쪽 워크리스트 등록</td></tr>
+<tr><td>전송은 되는데 환자명이 깨짐</td><td>Encoding을 UTF-8로 변경</td></tr>
+<tr><td>전부 맞는데 안 됨</td><td>병원 방화벽에서 해당 포트 허용 여부를 정보팀과 PACS 업체에 확인</td></tr>
+</table>
+</section>
+
+<section id="vault">
+<h2>이번 병원 값 (잠금)</h2>
+<p>병원 내부 주소가 들어 있어 접속코드를 입력해야 보입니다.</p>
+<div class="gate">
+<input id="code" inputmode="numeric" autocomplete="off" placeholder="접속코드" aria-label="접속코드">
+<button id="open" type="button">열기</button>
+</div>
+<div class="err" id="err" role="alert"></div>
+<div id="out"></div>
+</section>
+
+</main>
+<footer>수멕스 내부용 자료 · 검색엔진에 노출되지 않습니다 · 값은 담당 엔지니어 안내가 바뀌면 달라질 수 있습니다.</footer>
+
+<script>
+const BLOB="Ge1Vo15Lz3IQpBAMPtPybvgcMVH0PDxvd69a2xV63C+6CiLhZUO7avbHBTCz5Uk+yNoaG8J4qXrLdUts2QUHxdXdqhUpW6Y2fjB9XzPqq+rWla7zZCZEL72sBS3YzrF8AJrW4CxtLjd1q6nbMSnCRcBfVos6N8rSUVGgpxhPNiF4TIA4RkeUFG4YnFNHQ65nY//RfTrbd2jaSqWfRVjZe5FGYPua47MnX8a+Wybl3HhtObOeTPqTeuNK9sc2Osr2GB1kTJk3rrwqQNh/DZh57AyETdY2oCwTwq7+J1XOAytPHmNwZXSeQAL11B3uDroplMqTv4GWJp34VEdTfewGVcL8I+YxmT9T7mME4fP/esPrn+/XocnuqsIl2Y6v4cu9jk9xi1MDgIUV70PrBLuxX4kDoamKpRiiYvIkU/lzwUdV18af+VGpb4SUsKamTW4JZqeqzVRcR8j6JIIWz7JYvogHEWY3dy3b7/Iq1LjfcdBYd0eUWCgR0MUSqFMVFsNBhf9LVJ27EEeDjKaIu8+KHG0zUw86hOX+uyj9j/WCri5AgwOs2sMJ/SvM9m8LwyPP7b/6GTu9f/SnUx7X+jCoHh8SPiTG8kOgQXHAu6T7u4hkjkH/5LtO2cdzOSiuKjc25e68O7BkL2YVeMoDJRaQ6iOuvEd9HqnIx5Ak/G3F5GrKaczQL2ZnV7arZu2Ex692QdiLjloYmCvHe7fjDavR+56anMwkyvjlOWt5pY0CG5kksFBBOsT1MC0RC4N8/bIJqW5v5TlKHmRiZvm8n7fCrhLzbZilMSSQ+u3uMq48SEd/EwysJSjlHudcCqQRqhBpdIkLMhKaYbOdv1CyFlskgWI7CCVsa361L+wiKJy0Geh1+nN8P9vFwgyLYhVOLB1avbtcRPIJmoBTNEvbvq1Up5Tzf8f2ritV0XngEt41rTJhbvNG6LuNzrPGCPpxUAjgcLxuUZACPcSI6RHQvw/EkmWnuf+IiZcKNsuSxtZXaUFOVvEcTbq7uO7oLPmGrsb720Ti+zsJZ9chVGrQj0kFwlu+iuQInlORlZtqoYpNoYzcLKm0MVep4HXU+IMq0tRkOd0jyk05EuXYuE0GWHb7sii3lNPPwIqGVqLeeVfCA32i4/W0np1EVdLpjHvEm7hFjpc3Qz52YpFsRUpQ+MstdTDzMjKsQLaOHgYe";
+const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function decrypt(code){
+  const raw=b64(BLOB), salt=raw.slice(0,16), iv=raw.slice(16,28), ct=raw.slice(28);
+  const base=await crypto.subtle.importKey("raw",new TextEncoder().encode(code),"PBKDF2",false,["deriveKey"]);
+  const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:600000,hash:"SHA-256"},base,{name:"AES-GCM",length:256},false,["decrypt"]);
+  const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv},key,ct);
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(d){
+  let h='<h3>'+esc(d.title)+'</h3>';
+  for(const g of d.groups){
+    h+='<h3>'+esc(g.h)+'</h3><table>';
+    for(const [k,v] of g.rows){ h+='<tr><th>'+esc(k)+'</th><td><code>'+esc(v)+'</code> <button class="copy" type="button" data-copy="'+esc(v)+'">복사</button></td></tr>'; }
+    h+='</table>';
+  }
+  document.getElementById("out").innerHTML=h;
+}
+async function openVault(){
+  const err=document.getElementById("err"); err.textContent="";
+  const code=document.getElementById("code").value.trim();
+  if(!code){err.textContent="접속코드를 입력해 주세요.";return;}
+  err.textContent="확인 중...";
+  try{ render(await decrypt(code)); err.textContent=""; document.querySelector(".gate").style.display="none"; }
+  catch(e){ err.textContent="접속코드가 맞지 않습니다."; }
+}
+document.getElementById("open").addEventListener("click",openVault);
+document.getElementById("code").addEventListener("keydown",e=>{if(e.key==="Enter")openVault();});
+document.addEventListener("click",async e=>{
+  const t=e.target.closest(".copy"); if(!t) return;
+  const text=t.dataset.copy ?? document.getElementById(t.dataset.copyId).value;
+  try{ await navigator.clipboard.writeText(text); const o=t.textContent; t.textContent="복사됨"; setTimeout(()=>t.textContent=o,1200);}catch(_){ t.textContent="길게 눌러 복사"; }
+});
+</script>
+</body>
+</html>
