@@ -51,6 +51,13 @@ button,.btn{font:inherit;background:var(--navy);color:#fff;border:0;border-radiu
 .total td{font-weight:800;background:#fbf7ef}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 20px 40px}
 @media print{nav,#lock,.noprint{display:none!important}body{background:#fff}section{border:0;padding:0 0 12px}}
+.hero-img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#fff;margin:0 0 16px}
+.card img{display:block;width:100%;height:260px;object-fit:contain;background:#fff;border-radius:8px;margin:0 0 12px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:12px 0}
+.gal figure{margin:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
+.gal img{display:block;width:100%;height:240px;object-fit:contain;background:#fff;cursor:zoom-in}
+.gal figcaption{font-size:13px;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
+.wide img{height:auto}
 </style>
 </head>
 <body>
@@ -66,20 +73,29 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 20px 40p
 
 <section id="overview">
 <h2>1. 두 제품 한눈에 보기</h2>
+<a href="snuh-system9-img/s9-family.jpg" target="_blank" rel="noopener"><img class="hero-img" src="snuh-system9-img/s9-family.jpg" alt="Stryker System 9 핸드피스 전체 라인업 (Sagittal Saw, Precision Oscillating Tip Saw 포함)"></a>
 <div class="grid">
 <div class="card">
+<img src="snuh-system9-img/s9-sagittal-side.jpg" alt="System 9 Sagittal Saw 9208-000-000">
 <div class="code">REF 9208-000-000</div>
 <h3>System 9 Sagittal Saw (시상 톱)</h3>
 <p>배터리로 움직이는 일반 오실레이팅 톱입니다. 블레이드 전체가 좌우로 움직이며 뼈와 뼈 관련 조직을 자르고 다듬습니다. 여러 수술에 두루 씁니다.</p>
 <span class="tag">범용</span><span class="tag">블레이드 교체형</span><span class="tag">5° 원호</span>
 </div>
 <div class="card">
+<img src="snuh-system9-img/s9-precision-closeup.jpg" alt="System 9 Precision Saw 9209-000-000 카트리지 장착">
 <div class="code">REF 9209-000-000</div>
 <h3>System 9 Precision Saw (오실레이팅 팁 톱)</h3>
 <p>몸체(바)는 고정되고 끝(팁)만 진동하는 카트리지를 씁니다. 커팅 가이드에 대고 자를 때 흔들림이 적습니다. 어깨·고관절·무릎·발목 정형외과 수술용입니다.</p>
 <span class="tag">인공관절</span><span class="tag">일회용 카트리지</span><span class="tag">12° 원호</span>
 </div>
 </div>
+<h3>제품 사진</h3>
+<div class="gal">
+<figure><a href="snuh-system9-img/s9-sagittal-front.jpg" target="_blank" rel="noopener"><img src="snuh-system9-img/s9-sagittal-front.jpg" alt="Sagittal Saw 정면" loading="lazy"></a><figcaption>Sagittal Saw (9208) 정면</figcaption></figure>
+<figure><a href="snuh-system9-img/s9-precision-front.jpg" target="_blank" rel="noopener"><img src="snuh-system9-img/s9-precision-front.jpg" alt="Precision Saw 정면" loading="lazy"></a><figcaption>Precision Saw (9209) 정면</figcaption></figure>
+</div>
+<div class="gal wide"><figure><a href="snuh-system9-img/s9-precision-cartridges.jpg" target="_blank" rel="noopener"><img src="snuh-system9-img/s9-precision-cartridges.jpg" alt="Precision 카트리지 종류" loading="lazy"></a><figcaption>Precision / Precision Falcon 카트리지 (일회용, 별도 구매)</figcaption></figure></div>
 <h3>사양 비교</h3>
 <div class="tbl"><table>
 <tr><th>항목</th><th>Sagittal Saw (9208)</th><th>Precision Saw (9209)</th></tr>
@@ -100,6 +116,10 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 20px 40p
 
 <section id="battery">
 <h2>2. 배터리 · 충전기</h2>
+<div class="gal">
+<figure><a href="snuh-system9-img/s9-charger.jpg" target="_blank" rel="noopener"><img src="snuh-system9-img/s9-charger.jpg" alt="System 9 무선 충전기 9110-120-000" loading="lazy"></a><figcaption>System 9 충전기 (9110-120-000) · 배터리 6개 동시 충전</figcaption></figure>
+<figure><a href="snuh-system9-img/s9-battery.jpg" target="_blank" rel="noopener"><img src="snuh-system9-img/s9-battery.jpg" alt="System 9 배터리와 무균 하우징" loading="lazy"></a><figcaption>System 9 배터리 · 무균 하우징 · 이송 보호대</figcaption></figure>
+</div>
 <div class="tbl"><table>
 <tr><th>구분</th><th>대형</th><th>소형</th></tr>
 <tr><td>System 9 배터리 팩</td><td>9215-000-000</td><td>9212-000-000</td></tr>
@@ -227,6 +247,7 @@ footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 20px 40p
 <li><a href="https://www.stryker.com/us/en/orthopaedic-instruments/products/System-9-Power-Tools/system-9-precision.html" target="_blank" rel="noopener">System 9 Precision Saw 제품 페이지</a></li>
 <li><a href="https://www.stryker.com/content/dam/stryker/orthopaedic-instruments/resources/System%209%20Precision%20Brochure1.pdf" target="_blank" rel="noopener">System 9 Precision 브로셔 (PDF)</a></li>
 </ul>
+<p class="src">제품 사진: Stryker 공식 제품 페이지 및 System 9 브로셔 이미지. 사진을 누르면 원본 크기로 볼 수 있습니다.</p>
 <p class="src">이 페이지는 제조사 사용 설명서 내용을 한국어로 옮겨 정리한 안내자료입니다. 실제 사용 시에는 제품에 들어 있는 사용 설명서를 우선합니다.</p>
 </section>
 
