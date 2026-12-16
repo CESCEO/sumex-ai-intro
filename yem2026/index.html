@@ -193,7 +193,7 @@ function nativeSlide(n){
       <div class="rule" style="margin:1em auto"></div>
       <div class="rv d6" style="font-size:1.25em;font-weight:700">AI로 더 빠르게, <span class="gold">Medical 경험과 지식</span>을 더 깊게.</div></div></section>`);
     case 'thanks': return el(`<section class="slide dark nat thanks" style="background-image:url(${A.bg})"><div class="shade"></div><div class="z">
-      <div class="huge gold letters">${letters('THANK YOU', .3)}</div><div class="rv d5" style="margin-top:.7em;color:#ffd75e;font-size:.8em">Copyright © SUMEX</div></div></section>`);
+      <div class="huge gold letters">${letters('THANK YOU', .3)}</div><div class="rv d5" style="margin-top:.7em;color:#ffd75e;font-size:.8em">Copyright © SUMEX</div>${n.q?`<div class="rv d6" style="margin-top:1.6em;width:2.2em;border-top:2px solid #f9c930"></div><div class="rv d6" style="margin-top:.6em;color:#fff;font-size:1.05em;font-weight:700">${n.q}</div><div class="rv d6" style="margin-top:.35em;color:#c8ccd2;font-size:.62em">${n.qa||''}</div>`:''}</div></section>`);
   }
 }
 function build(){
